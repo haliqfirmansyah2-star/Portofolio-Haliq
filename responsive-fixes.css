@@ -1,350 +1,124 @@
-/* Responsive layout corrections for desktop, tablet, and mobile. */
+/* Responsive fixes and final layout overrides. Keep this file linked after style.css. */
 
-/* Keep sizing predictable and prevent accidental horizontal scrolling. */
-html,
-body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
+:root { color-scheme: dark; }
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+img, video { max-width: 100%; }
 
-img,
-video,
-audio {
-  max-width: 100%;
-}
-
-/* Desktop: balance the intro and profile instead of letting content overflow. */
+/* The hero has three explicit areas: text, profile, and player. Nothing is absolutely positioned over another item. */
 .hero {
-  width: min(1120px, 88%);
-  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
-  align-items: center;
-  column-gap: clamp(24px, 5vw, 72px);
-  row-gap: 24px;
+  width: min(1120px, calc(100% - 48px));
   min-height: min(760px, calc(100svh - 78px));
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  grid-template-areas: "copy visual" "tools visual";
+  align-items: center;
+  column-gap: clamp(28px, 5vw, 72px);
+  row-gap: 22px;
+  padding-top: clamp(36px, 6vh, 68px);
+  padding-bottom: 76px;
 }
-
-.hero-copy,
-.hero-visual {
-  min-width: 0;
-}
-
-.hero-copy {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.hero-visual {
-  grid-column: 2;
-  grid-row: 1;
-  width: 100%;
-  min-width: 0;
-  height: clamp(390px, 42vw, 500px);
-  transform: none;
-}
-
-h1 {
-  font-size: clamp(58px, 8vw, 108px);
-  letter-spacing: clamp(-7px, -0.5vw, -3px);
-  overflow-wrap: anywhere;
-}
-
-.outline-name {
-  font-size: clamp(30px, 4.7vw, 66px);
-  letter-spacing: clamp(-3px, -0.25vw, -1px);
-  overflow-wrap: anywhere;
-}
-
-.hero-description {
-  max-width: 54ch;
-}
-
-.profile-card {
-  width: min(300px, 78%);
-  max-width: 100%;
-}
-
-/* Keep the monitor badge anchored to the profile card without pushing it offscreen. */
-.monitor-badge {
-  top: 12px !important;
-  right: 12px !important;
-  left: auto !important;
-  width: auto !important;
-  max-width: calc(100% - 24px);
-}
-
+.hero-copy { grid-area: copy; min-width: 0; }
+.hero-visual { grid-area: visual; width: 100%; min-width: 0; height: clamp(410px, 46vw, 540px); margin: 0; transform: none; }
 .hero-bottom-tools {
-  left: auto;
-  right: 0;
-  bottom: 18px;
-  max-width: min(100%, 560px);
+  grid-area: tools;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
 }
+.hero-bottom-tools .tag-bottom { position: static; flex: 0 0 auto; }
+.mini-player { width: min(100%, 300px); min-width: 0; }
 
-.mini-player {
-  width: min(280px, 100%);
-}
+/* Avoid oversized headings and grid overflow in split-screen windows and tablets. */
+.section-wrap { width: min(1120px, calc(100% - 48px)); }
+.hero-copy, .about-grid > *, .skills-grid > *, .contact-panel { min-width: 0; }
+h1 { font-size: clamp(52px, 7.5vw, 104px); line-height: .9; letter-spacing: -.065em; }
+.outline-name { font-size: clamp(28px, 4.5vw, 64px); line-height: 1; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.hero-description { max-width: 58ch; }
+.hero-meta { flex-wrap: wrap; line-height: 1.7; }
+.profile-card { width: min(300px, calc(100% - 56px)); max-width: 100%; height: auto; min-height: 410px; transform: none; }
+.portrait-frame { height: clamp(170px, 22vw, 230px); }
+.monitor-badge { top: 10px !important; right: 10px !important; left: auto !important; width: auto !important; max-width: calc(100% - 20px); transform: none !important; }
+.visual-orbit { max-width: 100%; }
+.orbit-a { width: min(420px, 100%); }
+.orbit-b { width: min(490px, 100%); }
 
-/* Tablet and narrow desktop. */
-@media (max-width: 900px) {
-  .section-wrap,
+/* Medium/split view: switch to one column before either column becomes cramped. */
+@media (max-width: 920px) {
+  .section-wrap, .hero { width: min(100% - 40px, 720px); }
   .hero {
-    width: min(100% - 40px, 720px);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "visual" "tools";
+    row-gap: 20px;
+    padding-top: 48px;
+    padding-bottom: 78px;
   }
-
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
-    column-gap: 24px;
-  }
-
-  h1 {
-    font-size: clamp(56px, 9vw, 82px);
-  }
-
-  .outline-name {
-    font-size: clamp(29px, 5.2vw, 48px);
-  }
-
-  .hero-meta {
-    flex-wrap: wrap;
-  }
-
-  .supported-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  .hero-copy { width: 100%; }
+  .hero-visual { height: auto; min-height: 430px; margin: 0; }
+  .profile-card { width: min(300px, calc(100% - 60px)); }
+  .portrait-frame { height: clamp(180px, 34vw, 230px); }
+  .hero-bottom-tools { align-items: flex-start; }
+  .mini-player { width: min(360px, 100%); }
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 36px; }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .supported-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* Phones: put each item in normal document flow so the player and badge don't overlap. */
 @media (max-width: 700px) {
-  .section-wrap,
-  .hero {
-    width: min(100% - 36px, 520px);
-  }
-
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "copy"
-      "visual"
-      "tools";
-    min-height: 0;
-    padding-top: 54px;
-    padding-bottom: 76px;
-    gap: 24px;
-    align-items: start;
-  }
-
-  .hero-copy {
-    grid-area: copy;
-    width: 100%;
-  }
-
-  .hero-visual {
-    grid-area: visual;
-    width: 100%;
-    height: auto;
-    min-height: 390px;
-    margin: 0;
-    overflow: visible;
-  }
-
-  h1 {
-    font-size: clamp(54px, 15vw, 82px);
-    line-height: 0.92;
-    letter-spacing: -0.06em;
-  }
-
-  .outline-name {
-    font-size: clamp(28px, 8.5vw, 46px);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    margin-top: 7px;
-  }
-
-  .eyebrow {
-    font-size: 9px;
-    letter-spacing: 1.3px;
-    line-height: 1.7;
-    margin-bottom: 20px;
-  }
-
-  .hero-intro {
-    letter-spacing: 3px;
-  }
-
-  .role-line {
-    font-size: clamp(16px, 4.5vw, 19px);
-    margin-top: 22px;
-  }
-
-  .hero-description {
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  .hero-meta {
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    line-height: 1.7;
-  }
-
-  .hero-actions {
-    gap: 10px;
-  }
-
-  .button {
-    padding: 13px 15px;
-    gap: 10px;
-  }
-
-  .profile-card {
-    width: min(100% - 48px, 300px);
-    height: auto;
-    min-height: 380px;
-    padding: 16px;
-    transform: none !important;
-  }
-
-  .portrait-frame {
-    height: clamp(170px, 55vw, 230px);
-  }
-
-  .monitor-badge {
-    top: 10px !important;
-    right: 10px !important;
-    max-width: calc(100% - 20px);
-    transform: none !important;
-  }
-
-  .orbit-a {
-    width: min(100%, 330px);
-    height: 230px;
-  }
-
-  .orbit-b {
-    width: min(100%, 360px);
-    height: 260px;
-  }
-
-  .floating-tag.tag-top {
-    top: 8px;
-    right: 0;
-    max-width: 55%;
-  }
-
-  .hero-bottom-tools {
-    grid-area: tools;
-    position: relative;
-    inset: auto;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .hero-bottom-tools .tag-bottom {
-    align-self: flex-start;
-  }
-
-  .mini-player {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .scroll-cue {
-    right: 0;
-    bottom: 12px;
-  }
-
-  .hero-index {
-    left: 0;
-    bottom: 26px;
-  }
-
-  .about-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-  }
-
-  .skills-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  .skills-grid .skill-card {
-    height: auto;
-    min-height: 0;
-  }
-
-  .skills-grid .skill-image {
-    height: clamp(160px, 55vw, 230px);
-  }
-
-  .project-grid,
-  .supported-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .content-section {
-    padding-block: 64px;
-  }
-
-  .supported-section {
-    padding: 60px 18px;
-  }
-
-  .supported-header h2 {
-    font-size: clamp(24px, 8vw, 34px);
-    letter-spacing: 1px;
-  }
-
-  .contact-links {
-    gap: 16px;
-  }
-
-  .contact-links a {
-    overflow-wrap: anywhere;
-  }
-
-  .music-button {
-    right: 14px;
-    bottom: 14px;
-    padding: 10px 14px;
-  }
+  .topbar { height: 68px; padding-inline: 18px; }
+  .section-wrap, .hero { width: min(100% - 36px, 520px); }
+  .hero { padding-top: 40px; padding-bottom: 76px; }
+  h1 { font-size: clamp(52px, 14vw, 80px); }
+  .outline-name { font-size: clamp(27px, 8vw, 44px); }
+  .eyebrow { font-size: 9px; letter-spacing: 1.2px; line-height: 1.7; }
+  .hero-intro { letter-spacing: 3px; }
+  .role-line { margin-top: 22px; font-size: 17px; }
+  .hero-description { font-size: 13px; line-height: 1.8; }
+  .hero-meta { gap: 8px 12px; font-size: 9px; }
+  .hero-actions { gap: 10px; }
+  .button { padding: 13px 15px; gap: 10px; }
+  .hero-visual { min-height: 390px; }
+  .profile-card { width: min(280px, calc(100% - 52px)); min-height: 370px; padding: 15px; }
+  .portrait-frame { height: clamp(170px, 55vw, 215px); }
+  .card-symbol { font-size: 32px; margin: 12px 0; }
+  .card-name { font-size: 12px; }
+  .monitor-badge { max-width: calc(100% - 20px); }
+  .floating-tag.tag-top { top: 0; right: 0; max-width: 56%; }
+  .hero-bottom-tools { flex-direction: column; align-items: stretch; }
+  .hero-bottom-tools .tag-bottom { align-self: flex-start; }
+  .mini-player { width: 100%; max-width: 100%; }
+  .scroll-cue { right: 0; bottom: 8px; }
+  .hero-index { bottom: 22px; }
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .content-section { padding-block: 64px; }
+  .skills-grid, .project-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .skills-grid .skill-card { height: auto; min-height: 0; }
+  .skills-grid .skill-image { height: clamp(160px, 55vw, 230px); }
+  .supported-section { padding: 58px 18px; }
+  .supported-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .supported-header h2 { font-size: clamp(25px, 8vw, 34px); letter-spacing: 1px; }
+  .contact-links { gap: 16px; }
+  .contact-links a { overflow-wrap: anywhere; }
+  .footer { padding-block: 22px; flex-wrap: wrap; }
+  .music-button { right: 14px; bottom: 14px; padding: 10px 14px; }
 }
 
 @media (max-width: 380px) {
-  .section-wrap,
-  .hero {
-    width: min(100% - 28px, 340px);
-  }
-
-  .nav-cta {
-    margin-right: 8px;
-  }
-
-  .hero-actions .button {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-
-  .profile-card {
-    width: min(100% - 28px, 280px);
-  }
-
-  .monitor-badge {
-    right: 6px !important;
-    padding: 6px 7px !important;
-  }
+  .section-wrap, .hero { width: calc(100% - 28px); }
+  .nav-cta { font-size: 9px; padding: 8px; margin-right: 6px; }
+  .hero-actions .button { flex: 1 1 130px; justify-content: center; }
+  .profile-card { width: min(260px, calc(100% - 44px)); }
+  .supported-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .starfield,
-  .shooting-star {
-    animation: none !important;
-  }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
 }

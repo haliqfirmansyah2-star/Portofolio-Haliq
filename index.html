@@ -9,26 +9,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive-fixes.css">
 </head>
 <body>
-  <div class="silk-background"></div>
-  <div class="starfield">
+  <div class="silk-background" aria-hidden="true"></div>
+  <div class="starfield" aria-hidden="true">
     <span class="shooting-star star-1"></span>
     <span class="shooting-star star-2"></span>
     <span class="shooting-star star-3"></span>
     <span class="shooting-star star-4"></span>
-</div>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  </div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="brand" href="#home" aria-label="Haliq, ke beranda">
       <span class="brand-mark">H</span><span>HALIQ<span class="accent">.</span></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <nav class="nav-links" id="navLinks">
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
       <a class="nav-link active" href="#home">Home</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#skills">Skills</a>
@@ -45,15 +46,9 @@
         <p class="hero-intro">MY NAME IS</p>
         <h1>HALIQ<span class="outline-name">FIRMANSYAH</span></h1>
         <div class="role-line">I'm a <span id="typingText">Student</span><span class="cursor">|</span></div>
-        <p class="hero-description">
-          Hi, saya adalah Haliq firmansyah saya kelas XI Adam smith Sekolah sukma bangsa sigi.
-          Saya merupakan anak yang memiliki ambisi yang ingin terus berkembang terutama di bagian
-          Teknologi.
-        </p>
+        <p class="hero-description">Hi, saya Haliq Firmansyah, siswa kelas XI di Sekolah Sukma Bangsa Sigi. Saya memiliki ambisi untuk terus berkembang, terutama di bidang teknologi.</p>
         <div class="hero-meta">
-          <span><i class="tiny-dot"></i> Indonesia & Francis</span>
-          <span>●</span>
-          <span>Open to learn & create</span>
+          <span><i class="tiny-dot"></i> Indonesia</span><span aria-hidden="true">●</span><span>Open to learn &amp; create</span>
         </div>
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">Lihat Proyek <span>↗</span></a>
@@ -62,115 +57,52 @@
       </div>
 
       <div class="hero-visual reveal">
-        <div class="visual-orbit orbit-a"></div>
-        <div class="visual-orbit orbit-b"></div>
-  
-<div class="profile-card">
-
-    <div class="card-top">
-        <span>PERSONAL PROFILE</span>
-        <span>NO. 001</span>
-    </div>
-
-    <div class="card-symbol">
-        H<span>.</span>F
-    </div>
-
-    <div class="portrait-frame">
-        <img src="image/profile.jpg.webp"
-             alt="Foto profil Haliq"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'">
-
-        <div class="photo-placeholder">
-            <span>HF</span>
-            <small>YOUR PHOTO HERE</small>
-        </div>
-    </div>
-
-    <div class="card-name">HALIQ FIRMANSYAH</div>
-    <div class="card-role">STUDENT / BEGINNER DEVELOPER</div>
-
-    <div class="card-bottom">
-        <span>CREATIVE MINDSET</span>
-        <span>2026</span>
-    </div>
-
-    <!-- MONITORING EYE -->
-    <div class="monitor-badge">
-        <div class="monitor-eye">
-            <svg viewBox="0 0 32 32">
-                <path d="M2 16 Q16 2 30 16 Q16 30 2 16"
-                      fill="none" stroke="#38bdf8" stroke-width="2"/>
-                <circle cx="16" cy="16" r="5"
-                        fill="none" stroke="#38bdf8" stroke-width="2"/>
-                <circle cx="16" cy="16" r="2" fill="#38bdf8"/>
-            </svg>
-        </div>
-
-        <div class="monitor-text">
-            <strong>AKUN ANDA TERPANTAU</strong>
-            <small>SELAMA 24 JAM • 7 HARI</small>
-        </div>
-    </div>
-
-</div>
-</div>
-</div>
-</div>
-
+        <div class="visual-orbit orbit-a" aria-hidden="true"></div>
+        <div class="visual-orbit orbit-b" aria-hidden="true"></div>
         <div class="floating-tag tag-top"><span class="tag-icon">✳</span> DIGITAL CREATIVE</div>
-       <div class="hero-bottom-tools">
-
-    <div class="floating-tag tag-bottom">
-        <span class="status-dot"></span>
-        AVAILABLE TO LEARN
-    </div>
-
-    <div class="mini-player">
-
-        <audio id="portfolioAudio" src="music/song.mp3.mp3"></audio>
-
-        <div class="player-top">
-            <span class="player-title">NOW PLAYING</span>
-            <button id="likeMusic" class="player-heart">♡</button>
-        </div>
-
-        <input type="range" id="musicProgress"
-        value="0" min="0" max="100">
-
-        <div class="player-controls">
-
-            <button id="shuffleMusic">⤨</button>
-            <button id="prevMusic">|◀</button>
-            <button id="playMusic" class="play-button">▶</button>
-            <button id="nextMusic">▶|</button>
-            <button id="repeatMusic">↻</button>
-
-        </div>
-
-        <div class="player-time">
-            <span id="currentTime">00:00</span>
-            <span id="duration">00:00</span>
-        </div>
-
-    </div>
-
-</div>
-        <a class="scroll-cue" href="#about" aria-label="Scroll ke bagian About">↓</a>
+        <article class="profile-card">
+          <div class="card-top"><span>PERSONAL PROFILE</span><span>NO. 001</span></div>
+          <div class="card-symbol">H<span>.</span>F</div>
+          <div class="portrait-frame">
+            <img src="image/profile.jpg.webp" alt="Foto profil Haliq" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'">
+            <div class="photo-placeholder"><span>HF</span><small>YOUR PHOTO HERE</small></div>
+          </div>
+          <div class="card-name">HALIQ FIRMANSYAH</div>
+          <div class="card-role">STUDENT / BEGINNER DEVELOPER</div>
+          <div class="card-bottom"><span>CREATIVE MINDSET</span><span>2026</span></div>
+          <div class="monitor-badge" aria-label="Akun terpantau">
+            <div class="monitor-eye" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M2 16 Q16 2 30 16 Q16 30 2 16" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="16" cy="16" r="2" fill="#38bdf8"/></svg>
+            </div>
+            <div class="monitor-text"><strong>AKUN ANDA TERPANTAU</strong><small>SELAMA 24 JAM • 7 HARI</small></div>
+          </div>
+        </article>
       </div>
+
+      <div class="hero-bottom-tools">
+        <div class="floating-tag tag-bottom"><span class="status-dot"></span> AVAILABLE TO LEARN</div>
+        <div class="mini-player">
+          <audio id="portfolioAudio" src="music/song.mp3.mp3" preload="metadata"></audio>
+          <div class="player-top"><span class="player-title">NOW PLAYING</span><button id="likeMusic" class="player-heart" type="button" aria-label="Sukai musik">♡</button></div>
+          <input type="range" id="musicProgress" value="0" min="0" max="100" aria-label="Posisi lagu">
+          <div class="player-controls">
+            <button id="shuffleMusic" type="button" aria-label="Acak">⤨</button>
+            <button id="prevMusic" type="button" aria-label="Mundur 10 detik">|◀</button>
+            <button id="playMusic" class="play-button" type="button" aria-label="Putar musik">▶</button>
+            <button id="nextMusic" type="button" aria-label="Maju 10 detik">▶|</button>
+            <button id="repeatMusic" type="button" aria-label="Ulangi lagu">↻</button>
+          </div>
+          <div class="player-time"><span id="currentTime">00:00</span><span id="duration">00:00</span></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Gulir ke bagian About">↓</a>
       <div class="hero-index mono">01 / 05</div>
     </section>
 
     <section class="content-section section-wrap" id="about">
-      <div class="section-heading reveal">
-        <p class="eyebrow">01 — GET TO KNOW ME</p>
-        <h2>About <span class="accent">Me.</span></h2>
-      </div>
+      <div class="section-heading reveal"><p class="eyebrow">01 — GET TO KNOW ME</p><h2>About <span class="accent">Me.</span></h2></div>
       <div class="about-grid">
-        <div class="about-text reveal">
-          <p class="large-copy">Belajar, mencoba, dan <span class="accent">terus berkembang.</span></p>
-          <p>Saya adalah remaja yang memiliki rasa ingin tahu terhadap teknologi dan dunia kreatif. Saat ini saya terus mempelajari dasar-dasar pengembangan web, desain, serta cara membangun ide menjadi sebuah karya digital.</p>
-        </div>
+        <div class="about-text reveal"><p class="large-copy">Belajar, mencoba, dan <span class="accent">terus berkembang.</span></p><p>Saya adalah remaja yang memiliki rasa ingin tahu terhadap teknologi dan dunia kreatif. Saat ini saya terus mempelajari dasar-dasar pengembangan web, desain, serta cara membangun ide menjadi sebuah karya digital.</p></div>
         <div class="about-facts reveal">
           <div class="fact"><span class="fact-number">01</span><div><strong>Curious Learner</strong><small>Senang mempelajari hal baru</small></div></div>
           <div class="fact"><span class="fact-number">02</span><div><strong>Creative Thinker</strong><small>Suka mengeksplorasi ide</small></div></div>
@@ -180,186 +112,49 @@
     </section>
 
     <section class="content-section section-wrap" id="skills">
-      <div class="section-heading reveal">
-        <p class="eyebrow">02 — WHAT I EXPLORE</p>
-        <h2>My <span class="accent">Skills.</span></h2>
+      <div class="section-heading reveal"><p class="eyebrow">02 — WHAT I EXPLORE</p><h2>My <span class="accent">Skills.</span></h2></div>
+      <div class="skills-grid">
+        <article class="skill-card"><div class="skill-image"><img src="image/skill-html.jpg.jpeg" alt="HTML dan CSS" loading="lazy"></div><div class="skill-info"><span>01 / FRONTEND</span><h3>HTML &amp; CSS</h3><p>Membangun struktur dan tampilan website.</p></div></article>
+        <article class="skill-card"><div class="skill-image"><img src="image/skill-js.jpg.jpeg" alt="JavaScript" loading="lazy"></div><div class="skill-info"><span>02 / PROGRAMMING</span><h3>JavaScript</h3><p>Mempelajari interaksi dan fungsi website.</p></div></article>
+        <article class="skill-card"><div class="skill-image"><img src="image/skill-design.jpg.jpeg" alt="Creative Design" loading="lazy"></div><div class="skill-info"><span>03 / CREATIVITY</span><h3>Creative Design</h3><p>Mengeksplorasi visual dan desain digital.</p></div></article>
+        <article class="skill-card"><div class="skill-image"><img src="image/serangan cyber.jpg.jpeg" alt="Cybersecurity" loading="lazy"></div><div class="skill-info"><span>04 / CYBERSECURITY</span><h3>Cybersecurity</h3><p>Mempelajari keamanan digital dan perlindungan sistem.</p></div></article>
       </div>
-      
-
-<div class="skills-grid">
-
-    <!-- SKILL CARD 1 -->
-    <div class="skill-card">
-        <div class="skill-image">
-            <img src="image/skill-html.jpg.jpeg" alt="HTML dan CSS">
-        </div>
-        <div class="skill-info">
-            <span>01 / FRONTEND</span>
-            <h3>HTML & CSS</h3>
-            <p>Membangun struktur dan tampilan website.</p>
-        </div>
-    </div>
-
-    <!-- SKILL CARD 2 -->
-    <div class="skill-card">
-        <div class="skill-image">
-            <img src="image/skill-js.jpg.jpeg" alt="JavaScript">
-        </div>
-        <div class="skill-info">
-            <span>02 / PROGRAMMING</span>
-            <h3>JavaScript</h3>
-            <p>Mempelajari interaksi dan fungsi website.</p>
-        </div>
-    </div>
-
-    <!-- SKILL CARD 3 -->
-    <div class="skill-card">
-        <div class="skill-image">
-            <img src="image/skill-design.jpg.jpeg" alt="Creative Design">
-        </div>
-        <div class="skill-info">
-            <span>03 / CREATIVITY</span>
-            <h3>Creative Design</h3>
-            <p>Mengeksplorasi visual dan desain digital.</p>
-        </div>
-    </div>
-
-
-   <!-- SKILL CARD 4-->
-      <div class="skill-card">
-        <div class="skill-image">
-            <img src="image/serangan cyber.jpg.jpeg" alt="Creative Design">
-        </div>
-        <div class="skill-info">
-            <span>04 / Serangan Cyber</span>
-            <h3>Cyber</h3>
-            <p>Melakukan pemantuan dan pengintaian secara silent, melumpuhkan sistem.</p>
-        </div>
-    </div>
-</div>
-
-
-      <p class="small-note">BY: Haliq firmansyah kemampuan.</p>
+      <p class="small-note">BY: Haliq Firmansyah</p>
     </section>
 
     <section class="content-section section-wrap" id="projects">
-      <div class="section-heading reveal">
-        <p class="eyebrow">03 — SELECTED WORK</p>
-        <h2>My <span class="accent">Projects.</span></h2>
+      <div class="section-heading reveal"><p class="eyebrow">03 — A NOTE TO MYSELF</p><h2>Keep <span class="accent">Going.</span></h2></div>
+      <div class="motivation-card reveal">
+        <div class="motivation-label">REMINDER / 001</div>
+        <div class="motivation-quote" aria-label="Try again and again"><p class="quote-highlight">Try again.</p><p class="quote-repeat">And again.</p><p class="quote-repeat">And again.</p><p class="quote-repeat">And again.</p><p class="quote-repeat">And again.</p></div>
+        <div class="motivation-footer"><span>Kegagalan bukan akhir dari proses.</span><span class="mono">KEEP LEARNING ↗</span></div>
       </div>
-      <section class="content-section section-wrap" id="projects">
-  <div class="section-heading reveal">
-    <p class="eyebrow">03 — A NOTE TO MYSELF</p>
-    <h2>Keep <span class="accent">Going.</span></h2>
-  </div>
-
-  <div class="motivation-card reveal">
-    <div class="motivation-label">REMINDER / 001</div>
-
-    <div class="motivation-quote" aria-label="Try again and again">
-      <p class="quote-highlight">Try again.</p>
-      <p class="quote-repeat">And again.</p>
-      <p class="quote-repeat">And again.</p>
-      <p class="quote-repeat">And again.</p>
-      <p class="quote-repeat">And again.</p>
-    </div>
-
-    <div class="motivation-footer">
-      <span>Kegagalan bukan akhir dari proses.</span>
-      <span class="mono">KEEP LEARNING ↗</span>
-    </div>
-  </div>
-</section>
-      <p class="small-note">By:Haliq firmansyah Creativitas Skills.</p>
+      <p class="small-note">By: Haliq Firmansyah</p>
     </section>
 
     <section class="contact-section section-wrap" id="contact">
-      <div class="contact-panel reveal">
-        <p class="eyebrow">04 — GET IN TOUCH</p>
-        <h2>Let's create<br><span class="accent">something good.</span></h2>
-        <p>Mau Belajar Coding Bareng, Yuk ke media sosal.</p>
-        <div class="contact-links">
-          <!-- Ganti tanda # dengan tautan akun media sosialmu -->
-          <a href="https://www.instagram.com/manvierre" target="_blank" rel="noopener">Instagram : manvierre <span>↗</span></a>
-          <a href="mailto: haliq.firmansyah2@sma.belajar.id">Email : haliq.firmansyah2@sma.belajar.id<span>↗</span></a>
-        </div>
+      <div class="contact-panel reveal"><p class="eyebrow">04 — GET IN TOUCH</p><h2>Let's create<br><span class="accent">something good.</span></h2><p>Mau belajar coding bareng? Hubungi saya melalui media sosial atau email.</p>
+        <div class="contact-links"><a href="https://www.instagram.com/manvierre" target="_blank" rel="noopener noreferrer">Instagram: manvierre <span>↗</span></a><a href="mailto:h aliq.firmansyah2@sma.belajar.id">Email: haliq.firmansyah2@sma.belajar.id <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="supported-section">
+      <div class="supported-header"><span class="supported-label">POWERED BY TECHNOLOGY</span><p class="development-text">WEBSITE UNDER DEVELOPMENT</p><p class="owner-text">Under the auspices of<span>HALIQ FIRMANSYAH</span></p><h2>SUPPORTED <span>BY</span></h2><p>Technologies that empower my digital creativity.</p></div>
+      <div class="supported-grid">
+        <div class="tech-card"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5" loading="lazy"><h3>HTML5</h3><span>Web Structure</span></div>
+        <div class="tech-card"><img src="https://cdn.simpleicons.org/css/1572B6" alt="CSS3" loading="lazy"><h3>CSS3</h3><span>Web Styling</span></div>
+        <div class="tech-card"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript" loading="lazy"><h3>JavaScript</h3><span>Interactivity</span></div>
+        <div class="tech-card"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub" loading="lazy"><h3>GitHub</h3><span>Development</span></div>
+        <div class="tech-card"><img src="https://cdn.simpleicons.org/vercel/FFFFFF" alt="Vercel" loading="lazy"><h3>Vercel</h3><span>Deployment</span></div>
+        <div class="tech-card pegasus-card"><div class="pegasus-logo">♞</div><h3>PEGASUS</h3><span>Digital Identity</span></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">H</span><span>HALIQ<span class="accent">.</span></span></a><span>Designed & built with curiosity.</span><span>© 2026 Haliq Firmansyah</span></footer>
-  <button class="back-top" id="backTop" aria-label="Kembali ke atas">↑</button>
+  <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">H</span><span>HALIQ<span class="accent">.</span></span></a><span>Designed &amp; built with curiosity.</span><span>© 2026 Haliq Firmansyah</span></footer>
+  <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas">↑</button>
+  <audio id="backgroundMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+  <button id="musicButton" class="music-button" type="button">♫ Play Music</button>
   <script src="script.js"></script>
-  
-<section class="supported-section">
-    
-<div class="supported-header">
-    <span class="supported-label">POWERED BY TECHNOLOGY</span>
-
-    <p class="development-text">
-        WEBSITE UNDER DEVELOPMENT
-    </p>
-
-    <p class="owner-text">
-        Under the auspices of
-        <span>HALIQ FIRMANSYAH</span>
-    </p>
-
-    <h2>SUPPORTED <span>BY</span></h2>
-
-    <p>Technologies that empower my digital creativity.</p>
-</div>
-
-
-    <div class="supported-grid">
-
-        <div class="tech-card">
-            <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5">
-            <h3>HTML5</h3>
-            <span>Web Structure</span>
-        </div>
-
-        <div class="tech-card">
-            <img src="https://cdn.simpleicons.org/css/1572B6" alt="CSS3">
-            <h3>CSS3</h3>
-            <span>Web Styling</span>
-        </div>
-
-        <div class="tech-card">
-            <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript">
-            <h3>JavaScript</h3>
-            <span>Interactivity</span>
-        </div>
-
-        <div class="tech-card">
-            <img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub">
-            <h3>GitHub</h3>
-            <span>Development</span>
-        </div>
-
-        <div class="tech-card">
-            <img src="https://cdn.simpleicons.org/vercel/FFFFFF" alt="Vercel">
-            <h3>Vercel</h3>
-            <span>Deployment</span>
-        </div>
-
-        <div class="tech-card pegasus-card">
-            <div class="pegasus-logo">♞</div>
-            <h3>PEGASUS</h3>
-            <span>Digital Identity</span>
-        </div>
-
-    </div>
-</section>
-
-<!-- BACKGROUND MUSIC -->
-<audio id="backgroundMusic" loop>
-    <source src="music.mp3" type="audio/mpeg">
-</audio>
-
-<button id="musicButton" class="music-button">
-    ♫ Play Music
-</button>
-
 </body>
 </html>
