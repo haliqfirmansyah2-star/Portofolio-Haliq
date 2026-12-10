@@ -1,0 +1,350 @@
+/* Responsive layout corrections for desktop, tablet, and mobile. */
+
+/* Keep sizing predictable and prevent accidental horizontal scrolling. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+audio {
+  max-width: 100%;
+}
+
+/* Desktop: balance the intro and profile instead of letting content overflow. */
+.hero {
+  width: min(1120px, 88%);
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  align-items: center;
+  column-gap: clamp(24px, 5vw, 72px);
+  row-gap: 24px;
+  min-height: min(760px, calc(100svh - 78px));
+}
+
+.hero-copy,
+.hero-visual {
+  min-width: 0;
+}
+
+.hero-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.hero-visual {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  height: clamp(390px, 42vw, 500px);
+  transform: none;
+}
+
+h1 {
+  font-size: clamp(58px, 8vw, 108px);
+  letter-spacing: clamp(-7px, -0.5vw, -3px);
+  overflow-wrap: anywhere;
+}
+
+.outline-name {
+  font-size: clamp(30px, 4.7vw, 66px);
+  letter-spacing: clamp(-3px, -0.25vw, -1px);
+  overflow-wrap: anywhere;
+}
+
+.hero-description {
+  max-width: 54ch;
+}
+
+.profile-card {
+  width: min(300px, 78%);
+  max-width: 100%;
+}
+
+/* Keep the monitor badge anchored to the profile card without pushing it offscreen. */
+.monitor-badge {
+  top: 12px !important;
+  right: 12px !important;
+  left: auto !important;
+  width: auto !important;
+  max-width: calc(100% - 24px);
+}
+
+.hero-bottom-tools {
+  left: auto;
+  right: 0;
+  bottom: 18px;
+  max-width: min(100%, 560px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.mini-player {
+  width: min(280px, 100%);
+}
+
+/* Tablet and narrow desktop. */
+@media (max-width: 900px) {
+  .section-wrap,
+  .hero {
+    width: min(100% - 40px, 720px);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+    column-gap: 24px;
+  }
+
+  h1 {
+    font-size: clamp(56px, 9vw, 82px);
+  }
+
+  .outline-name {
+    font-size: clamp(29px, 5.2vw, 48px);
+  }
+
+  .hero-meta {
+    flex-wrap: wrap;
+  }
+
+  .supported-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phones: put each item in normal document flow so the player and badge don't overlap. */
+@media (max-width: 700px) {
+  .section-wrap,
+  .hero {
+    width: min(100% - 36px, 520px);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "visual"
+      "tools";
+    min-height: 0;
+    padding-top: 54px;
+    padding-bottom: 76px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .hero-copy {
+    grid-area: copy;
+    width: 100%;
+  }
+
+  .hero-visual {
+    grid-area: visual;
+    width: 100%;
+    height: auto;
+    min-height: 390px;
+    margin: 0;
+    overflow: visible;
+  }
+
+  h1 {
+    font-size: clamp(54px, 15vw, 82px);
+    line-height: 0.92;
+    letter-spacing: -0.06em;
+  }
+
+  .outline-name {
+    font-size: clamp(28px, 8.5vw, 46px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    margin-top: 7px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .hero-intro {
+    letter-spacing: 3px;
+  }
+
+  .role-line {
+    font-size: clamp(16px, 4.5vw, 19px);
+    margin-top: 22px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .hero-meta {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .button {
+    padding: 13px 15px;
+    gap: 10px;
+  }
+
+  .profile-card {
+    width: min(100% - 48px, 300px);
+    height: auto;
+    min-height: 380px;
+    padding: 16px;
+    transform: none !important;
+  }
+
+  .portrait-frame {
+    height: clamp(170px, 55vw, 230px);
+  }
+
+  .monitor-badge {
+    top: 10px !important;
+    right: 10px !important;
+    max-width: calc(100% - 20px);
+    transform: none !important;
+  }
+
+  .orbit-a {
+    width: min(100%, 330px);
+    height: 230px;
+  }
+
+  .orbit-b {
+    width: min(100%, 360px);
+    height: 260px;
+  }
+
+  .floating-tag.tag-top {
+    top: 8px;
+    right: 0;
+    max-width: 55%;
+  }
+
+  .hero-bottom-tools {
+    grid-area: tools;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero-bottom-tools .tag-bottom {
+    align-self: flex-start;
+  }
+
+  .mini-player {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .scroll-cue {
+    right: 0;
+    bottom: 12px;
+  }
+
+  .hero-index {
+    left: 0;
+    bottom: 26px;
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .skills-grid .skill-card {
+    height: auto;
+    min-height: 0;
+  }
+
+  .skills-grid .skill-image {
+    height: clamp(160px, 55vw, 230px);
+  }
+
+  .project-grid,
+  .supported-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content-section {
+    padding-block: 64px;
+  }
+
+  .supported-section {
+    padding: 60px 18px;
+  }
+
+  .supported-header h2 {
+    font-size: clamp(24px, 8vw, 34px);
+    letter-spacing: 1px;
+  }
+
+  .contact-links {
+    gap: 16px;
+  }
+
+  .contact-links a {
+    overflow-wrap: anywhere;
+  }
+
+  .music-button {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .section-wrap,
+  .hero {
+    width: min(100% - 28px, 340px);
+  }
+
+  .nav-cta {
+    margin-right: 8px;
+  }
+
+  .hero-actions .button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .profile-card {
+    width: min(100% - 28px, 280px);
+  }
+
+  .monitor-badge {
+    right: 6px !important;
+    padding: 6px 7px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield,
+  .shooting-star {
+    animation: none !important;
+  }
+}
